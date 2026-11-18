@@ -8,6 +8,8 @@
 
     --text-color: #131313;
     --text-color-low-contrast: #727272;
+    --text-color-low-contrast--large-text: #8c8c8c;
+
     --text-color-lowest-contrast: #8f8f8f;
     /* --text-color-negative: #e4e4e4; */
 
@@ -49,7 +51,9 @@
         --bg-color-elev-0-negative: #fbfbf9;
 
         --text-color: #f2f2f2;
-        --text-color-low-contrast: #979797;
+        --text-color-low-contrast: #8c8c8c;
+        --text-color-low-contrast--large-text: #8c8c8c;
+
         --text-color-lowest-contrast: #6b6b6b;
 
         --text-color-negative: #030303;
