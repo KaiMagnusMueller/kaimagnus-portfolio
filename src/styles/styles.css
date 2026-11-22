@@ -1,5 +1,4 @@
 :root {
-    /* Colors - Light Theme */
     --bg-color-elev-0: hsl(40, 27%, 98%);
     --bg-color-elev-1: hsl(40, 20%, 96%);
     --bg-color-elev-1-hover: hsl(0, 0%, 94%);
@@ -9,7 +8,6 @@
     --text-color: #131313;
     --text-color-low-contrast: #727272;
     --text-color-low-contrast--large-text: #8c8c8c;
-
     --text-color-lowest-contrast: #8f8f8f;
     /* --text-color-negative: #e4e4e4; */
 
@@ -44,7 +42,6 @@
 
 @media (prefers-color-scheme: dark) {
     :root {
-        /* Colors - Dark Theme */
         --bg-color-elev-0: hsl(0, 0%, 6%);
         --bg-color-elev-1: hsl(0, 0%, 10%);
         --bg-color-elev-1-hover: hsl(0, 0%, 12%);
@@ -53,9 +50,7 @@
         --text-color: #f2f2f2;
         --text-color-low-contrast: #8c8c8c;
         --text-color-low-contrast--large-text: #8c8c8c;
-
         --text-color-lowest-contrast: #6b6b6b;
-
         --text-color-negative: #030303;
 
         --link-color: #6bb7f5;
@@ -77,7 +72,6 @@
     }
 }
 
-/* Horizontal page padding, also used by elements that bleed to the screen edge */
 :root {
     --page-gutter: clamp(1rem, 10vw, 10rem);
 }
@@ -88,7 +82,6 @@
     }
 }
 
-/* UTILITY CLASSES */
 .color-text {
     color: var(--text-color);
 }
@@ -127,7 +120,6 @@
     white-space: nowrap;
 }
 
-/* TYPOGRAPHY */
 .text-small,
 .text-small p {
     font-style: normal;
@@ -158,7 +150,6 @@
     line-height: 1.4;
 }
 
-/* BASE ELEMENT STYLES */
 a {
     color: inherit;
 
@@ -224,7 +215,7 @@ details {
     font-weight: 600;
 }
 
-/* LISTS & NAVIGATION */
+/* Footer */
 .list--horizontal {
     display: flex;
     flex: 1 1 auto;
@@ -239,7 +230,6 @@ details {
     margin-block: 2px;
 }
 
-/* CODE & PRE-FORMATTED TEXT */
 p > code {
     border: 1px solid var(--bg-color-elev-0-negative);
     border-radius: 4px;
@@ -271,7 +261,6 @@ kbd {
     white-space: nowrap;
 }
 
-/* SYNTAX HIGHLIGHTING */
 @media (prefers-color-scheme: dark) {
     .shiki,
     .shiki span {
@@ -340,7 +329,6 @@ figcaption {
     padding: 56.25% 0 0 0;
 }
 
-/* RESPONSIVE DESIGN - Mobile & Tablet */
 @media (max-width: 1024px) {
     figcaption {
         position: relative;

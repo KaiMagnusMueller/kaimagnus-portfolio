@@ -6,7 +6,7 @@ import Layout from '../layouts/Layout.astro';
 import CardStack from '@components/CardStack.astro';
 import CollectionList from '@components/CollectionList.astro';
 import HomeSection from '@components/HomeSection.astro';
-import TilEntry from '@components/TilEntry.astro';
+import TilList from '@components/TilList.astro';
 import { getTils } from '@utils/getTils';
 
 const articles = await getCollection('articles', ({ data }) => {
@@ -22,7 +22,7 @@ const work = await getCollection('work', ({ data }) => {
 
 const latestTils = (await getTils()).slice(0, 6);
 
-// Cards for the pile next to the content: everything marked as noteworthy
+// Cards for the card-stack next to the content: everything marked as noteworthy
 const noteworthy = [...work, ...universityProjects, ...articles]
 	.filter((entry) => entry.data.featured.includes('noteworthy'))
 	.sort((a, b) => b.data.datePublished.getTime() - a.data.datePublished.getTime());
@@ -107,9 +107,7 @@ const handpickedWork = [
 		{
 			latestTils.length > 0 && (
 				<HomeSection id="til" title="TIL" href="/til">
-					{latestTils.map((entry) => (
-						<TilEntry {entry} preview />
-					))}
+					<TilList entries={latestTils} preview />
 				</HomeSection>
 			)
 		}
@@ -120,7 +118,6 @@ const handpickedWork = [
 	</main>
 
 	<style lang="css">
-		/* --page-top is also read by CardStack, which positions itself against this container */
 		.index-page {
 			--page-top: clamp(4rem, 13vh, 8rem);
 			padding-block-start: var(--page-top);
@@ -128,8 +125,7 @@ const handpickedWork = [
 		}
 
 		.hero--section {
-			/* Can run under the pile a little */
-			max-width: 40.5rem;
+			max-width: 42rem;
 			color: var(--text-color-low-contrast--large-text);
 			font-size: var(--font-size-large);
 			line-height: 1.3;
@@ -147,7 +143,6 @@ const handpickedWork = [
 			color: var(--text-color);
 		}
 
-		/* Hovering a word brings out the others of its kind and fades the names */
 		.hero--section:has(.highlight--job:hover) .highlight--job,
 		.hero--section:has(.highlight--skill:hover) .highlight--skill {
 			color: var(--text-color);
@@ -198,7 +193,6 @@ const handpickedWork = [
 			gap: 0.5rem;
 			margin: 6rem 0 0;
 			padding: 0;
-			max-width: 25rem;
 			list-style: none;
 
 			a {

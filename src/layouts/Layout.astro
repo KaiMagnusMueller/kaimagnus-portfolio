@@ -65,7 +65,6 @@ const currentPath = new URL(Astro.url.pathname, Astro.site?.href);
 </html>
 
 <style lang="css" is:global>
-	/* Page Layout */
 	html {
 		background: var(--bg-image), var(--bg-color-elev-0);
 		padding-inline: var(--page-gutter);
@@ -77,7 +76,6 @@ const currentPath = new URL(Astro.url.pathname, Astro.site?.href);
 		font-size: 1rem;
 	}
 
-	/* Footer */
 	footer {
 		display: flex;
 		flex-wrap: wrap;
@@ -92,7 +90,6 @@ const currentPath = new URL(Astro.url.pathname, Astro.site?.href);
 		}
 	}
 
-	/* Touch Device Optimizations */
 	@media (pointer: coarse) {
 		footer a {
 			display: inline-block;

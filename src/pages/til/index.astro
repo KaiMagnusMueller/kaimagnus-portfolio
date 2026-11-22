@@ -2,7 +2,7 @@
 import { SITE, COLLECTIONS } from '@config';
 import Layout from '@layouts/Layout.astro';
 import Navigation from '@components/Navigation.astro';
-import TilEntry from '@components/TilEntry.astro';
+import TilList from '@components/TilList.astro';
 import TilTags from '@components/TilTags.astro';
 import { getTils, getTilTags } from '@utils/getTils';
 
@@ -22,7 +22,7 @@ const breadcrumbs = [{ href: '/', label: 'Kai Magnus' }, { label: COLLECTIONS.ti
 			<p class="color-text-low-contrast">Small code snippets, facts and links I found interesting.</p>
 			<TilTags {tags} />
 		</header>
-		<div>{entries.map((entry) => <TilEntry {entry} />)}</div>
+		<TilList {entries} class="entries" />
 	</main>
 </Layout>
 
@@ -43,8 +43,9 @@ const breadcrumbs = [{ href: '/', label: 'Kai Magnus' }, { label: COLLECTIONS.ti
 		margin: 0;
 	}
 
-	main > div {
+	main > :global(.entries) {
 		max-width: 40rem;
+		margin-block-start: 2rem;
 	}
 
 	@media (max-width: 768px) {

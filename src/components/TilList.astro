@@ -1,0 +1,27 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import TilEntry from '@components/TilEntry.astro';
+
+export interface Props {
+	entries: CollectionEntry<'til'>[];
+	// Passed through to each entry: compact version for the homepage
+	preview?: boolean;
+	class?: string;
+}
+
+const { entries, preview = false, class: className } = Astro.props;
+---
+
+<div class:list={['til-list', preview ? 'is-preview' : '', className]}>{entries.map((entry) => <TilEntry {entry} {preview} />)}</div>
+
+<style lang="css">
+	.til-list {
+		display: flex;
+		flex-direction: column;
+		gap: 64px;
+	}
+
+	.is-preview {
+		gap: 32px;
+	}
+</style>

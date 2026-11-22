@@ -21,33 +21,29 @@ const hand = cards.map((card) => ({
 ---
 
 <script is:inline>
-	// Runs before the pile is parsed and decides whether the cards fly in or are simply in
+	// Runs before the card-stack is parsed and decides whether the cards fly in or are simply in
 	// place. They only fly in when the page opens at the top for a fresh visit: arriving
-	// from elsewhere, or reloading while at the top.
+	// from elsewhere, or reloading.
 	try {
 		const type = performance.getEntriesByType('navigation')[0]?.type;
-		const fromSite = document.referrer && new URL(document.referrer).origin === location.origin;
+		const sameSite = document.referrer && new URL(document.referrer).origin === location.origin;
 
 		// console.log({ type, fromSite });
-		// Where the page was scrolled to when it was last left. The browser restores that
-		// position on reload, but only after this script has run, so it's saved on the way out.
-		const lastScroll = Number(sessionStorage.getItem('home-scroll')) || 0;
-		addEventListener('pagehide', () => sessionStorage.setItem('home-scroll', String(scrollY)));
 
 		const skip =
-			type === 'back_forward' || // back/forward: referrer is the old one, so check the type
-			location.hash !== '' || // jumps to a section, the pile is out of view
-			(type === 'reload' ? lastScroll > 0 : fromSite); // reload mid-page, or a link on this site
+			type === 'back_forward' || 
+			location.hash !== '' || 
+			(sameSite && type !== 'reload');
 		if (skip) document.documentElement.classList.add('cards-dealt');
 	} catch {}
 </script>
 
-<aside class="card-stack">
-	<div class="pile">
+<aside class="card-stack--wrapper">
+	<div class="card-stack">
 		{
 			hand.map(({ entry, image, jitter, r }) => (
 				<a
-					class="stack-card"
+					class="card"
 					href={`/${entry.collection}/${entry.id}`}
 					style={`--jitter: ${jitter}%; --r: ${r}deg`}
 				>
@@ -59,21 +55,14 @@ const hand = cards.map((card) => ({
 </aside>
 
 <style lang="css">
-	/* Built mobile first: a tall, centered zigzag pile, then the tilted pile on the right of
-	   the first screen from tablets up, pushed a bit further down on tablets. */
-
-	/* Mobile: a section of its own below the hero, in the normal flow. Cards near the edges
-	   may stick out of the pile, so the box reaches the screen edges and clips there, so they
-	   can't make the page scroll sideways. Only sideways: the cards fly in from below. */
-	.card-stack {
+	.card-stack--wrapper {
 		margin-block-start: 4rem;
 		margin-inline: calc(-1 * var(--page-gutter));
 		padding-inline: var(--page-gutter);
 		overflow-x: clip;
 	}
 
-	/* Most of the screen's height, but never too short, for phones held sideways */
-	.pile {
+	.card-stack {
 		container-type: size;
 		position: relative;
 		margin-inline: auto;
@@ -82,12 +71,12 @@ const hand = cards.map((card) => ({
 		max-height: 580px;
 	}
 
-	.stack-card {
+	.card {
 		position: absolute;
 		--card-width: min(13rem, 55vw);
-		/* Each card a little bigger than the one before */
+		/* Each card is a little bigger than the one before */
 		--scale: calc(1 + 0.05 * sibling-index());
-		/* The deal-in starts from the middle of the pile */
+		/* The deal-in starts from the middle of the card-stack */
 		--deal-x: -50%;
 
 		/* Divide the vertical space evenly among the cards */
@@ -106,7 +95,7 @@ const hand = cards.map((card) => ({
 
 		/*
 			Start												var(--start) -
-			Decrease with each card								var(--i) * var(--step) +
+			Decrease xPos with each card						pow(var(--i), 2) * var(--step) +
 			Swing left and right with increasing amplitude		var(--dir) * (var(--amp) + var(--i) * var(--amp-growth)) +
 			Random component									var(--jitter, 0%)
 		*/
@@ -151,79 +140,22 @@ const hand = cards.map((card) => ({
 			}
 		}
 	}
-
-	/* Tablet: the cards leave their positions and wrap in rows, left aligned with the text,
-	   keeping only their random tilt */
-	/* @media (min-width: 769px) {
-		.pile {
-			container-type: normal;
-			display: flex;
-			flex-wrap: wrap;
-			gap: 1rem;
-			margin-inline: 0;
-			padding-block: 1rem;
-			max-width: none;
-			height: auto;
-			max-height: unset;
-		}
-
-		.stack-card {
-			position: static;
-			--card-width: 13rem;
-			--scale: 1;
-			--deal-x: 0;
-
-			translate: none;
-		}
-	} */
-
-	/* Desktop: the pile sits on the right of the first screen and scrolls with the page.
-	   Expects --page-top and --page-gutter from the page. It mirrors the page's margins: the
-	   gutter separates it from the text column and sits to its right. */
 	@media (min-width: 769px) {
-		.card-stack {
-			/* How much of the layout is kept: 1 from 1300px wide, shrinking linearly down to 0.4
-			   at 1024px, where the pile is squeezed in next to the text. Dividing two lengths
-			   gives a plain number, which scales the zigzag below and moves the pile's left edge. */
-			--spread: clamp(0.4, (100vw - 1024px) / 276px, 1);
-
+		.card-stack--wrapper {
 			position: absolute;
 			padding-block: var(--page-top);
-			/* The narrower the screen, the further right the pile starts, away from the hero text */
-			/* inset-inline: calc(20rem + var(--page-gutter) + (1 - var(--spread)) * 10rem) 0; */
-			/* height: calc(100svh - 2 * var(--page-top)); */
 			padding-inline: 0;
-			/* aspect-ratio: 4 / 6; */
 			right: 0;
 			margin: 0;
 			top: 0;
 			width: 55%;
 			height: 100vh;
-			/* max-height: 960px; */
 			min-height: 1200px;
 			overflow: visible;
 			z-index: 1;
 		}
 
-		.pile {
-		/* container-type: size;
-		position: relative;
-		margin-inline: auto;
-		max-width: 25rem;
-		height: 80svh;
-		max-height: 580px;
-
-					container-type: normal;
-			display: flex;
-			flex-wrap: wrap;
-			gap: 1rem;
-			margin-inline: 0;
-			padding-block: 1rem;
-			max-width: none;
-			height: auto;
-			max-height: unset; */
-
-
+		.card-stack {
 			container-type: size;
 			display: block;
 			padding: 0;
@@ -234,8 +166,8 @@ const hand = cards.map((card) => ({
 
 		}
 
-		/* Back to the mobile positioning, now running diagonally down to the left */
-		.stack-card {
+		/* Back to the mobile positioning, now with nonzero --step to push the cards to the left */
+		.card {
 			position: absolute;
 			--card-width: min(230px, 16vw);
 			--scale: calc(1 + 0.05 * sibling-index());
@@ -251,17 +183,16 @@ const hand = cards.map((card) => ({
 		}
 	}
 
-	/* Tablet: the hero text takes up more of the width, so the pile gets taller, its zigzag
+	/* Tablet: the hero text takes up more of the width, so the card-stack gets taller, its zigzag
 	   tighter, and the cards move down, out of the text's way */
 	@media (min-width: 769px) and (max-width: 1024px) {
-		.card-stack {
-			--spread: clamp(0.4, (100vw - 1024px) / 186px, 1);
+		.card-stack--wrapper {
 			margin-top: 360px;
 			min-height:900px;
 
 		}
 
-		.stack-card {
+		.card {
 			--card-width: min(230px, 18vw);
 
 			top: calc(var(--t) * 100% + 0%);
@@ -287,21 +218,15 @@ const hand = cards.map((card) => ({
 		}
 	}
 
-	/* Coming back (see the script above): the cards are simply in place */
-	:global(.cards-dealt) .stack-card {
+	/* Cards are already in place when the .cards-dealt class is applied */
+	:global(.cards-dealt) .card {
 		animation: none;
 	}
 
-	/* The cards are in place from the start and only fade in, one after another */
+	/* The cards only fade in */
 	@media (prefers-reduced-motion: reduce) {
-		.stack-card {
+		.card {
 			animation: fade 0.6s ease backwards calc(0.2s + var(--i) * 0.12s);
 		}
 	}
-
-	/* @media (prefers-color-scheme: dark) {
-		.stack-card {
-			filter: brightness(0.95);
-		}
-	} */
 </style>

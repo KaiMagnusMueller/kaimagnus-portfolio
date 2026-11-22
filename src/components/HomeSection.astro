@@ -18,16 +18,20 @@ const hasBody = Astro.slots.has('default');
 			</div>
 		)
 	}
+
+	<a class="color-text-low-contrast" href={href}>More</a>
 </section>
 
 <style lang="css">
 	.home-section {
 		margin-block-start: 6rem;
 		max-width: 25rem;
+		display: flex;
+		flex-direction: column;	
+		gap: .5rem;
 	}
 
 	h2 {
-		margin: 0 0 0.5rem;
 		font-weight: 400;
 		font-size: var(--font-size-regular);
 
